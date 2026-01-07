@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Start Bingo Game</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: cursive;
+      background: radial-gradient(circle at top, #005cb8, #e0c3fc);
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px 35px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow:
+        0 0 20px rgba(0, 100, 207, 0.4),
+        0 0 40px rgba(96, 5, 182, 0.3);
+      animation: glow 2s infinite alternate;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    input {
+      width: 220px;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #bbb;
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #6a5acd;
+      box-shadow: 0 0 8px rgba(106, 90, 205, 0.5);
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 22px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      box-shadow: 0 0 15px rgba(82, 5, 159, 0.8);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgb(255, 0, 0);
+    }
+
+    @keyframes glow {
+      from {
+        box-shadow:
+          0 0 20px rgba(0, 123, 255, 0.4),
+          0 0 40px rgba(138, 43, 226, 0.3);
+      }
+      to {
+        box-shadow:
+          0 0 30px rgba(0, 123, 255, 0.8),
+          0 0 60px rgba(138, 43, 226, 0.6);
+          box-shadow: 0 0 25px #ff7800;
+          box-shadow: 0 0 25px #ec0d4c;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🎯 Bingo Game </h2>
+
+  <input id="p1" type="text" placeholder="Player 1 Name">
+  <br>
+  <input id="p2" type="text" placeholder="Player 2 Name">
+  <br>
+
+  <button onclick="startGame()">Start Game</button>
+</div>
+
+<script>
+  function startGame() {
+    const p1 = document.getElementById("p1").value || "Player 1";
+    const p2 = document.getElementById("p2").value || "Player 2";
+
+    window.location.href =
+      `start.html?p1=${encodeURIComponent(p1)}&p2=${encodeURIComponent(p2)}`;
+  }
+</script>
+
+</body>
+</html>
